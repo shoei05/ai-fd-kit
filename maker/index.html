@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>指示文メーカー｜教員のための生成AI練習キット</title>
+<meta name="description" content="課題の指示書とAI利用申告書、小テスト作成、会議メモ整理の指示文を、項目を選んで作る。入力内容は送信されません。">
+<link rel="icon" href="../mendan/img/favicon.png"><link rel="stylesheet" href="../style.css"></head><body>
+<header><a href="../">教員のための生成AI練習キット</a><h1>指示文メーカー</h1></header>
+<main>
+<p class="lead">項目を選ぶと、文章が書き換わります。コピーして、所属先の規程に合わせて直してお使いください。入力した内容はこの画面の中だけで使い、どこにも送信しません。</p>
+<nav class="tabs" role="tablist"><button data-t="kadai" class="on">課題の指示書と申告書</button><button data-t="mcq">小テストを作る指示文</button><button data-t="memo">会議メモを整理する指示文</button></nav>
+<div class="mk"><form id="f" autocomplete="off"></form>
+<section class="out"><div class="outhead"><h2 id="ot"></h2><button id="copy" type="button">コピー</button></div><pre id="o"></pre></section></div>
+<section class="check" id="chk"></section>
+</main>
+<footer>作成：香田将英（東北大学大学院医学系研究科 公衆衛生学分野）。もとにした記事：<a href="https://shoei05.com/articles/3035/">教材作成と業務</a>、<a href="https://shoei05.com/articles/3036/">学生のレポートと課題</a></footer>
+<script>
+const $=s=>document.querySelector(s);
+const LV={
+1:['AIなし','この課題では、生成AIを使わないでください。検索語の相談、要約、文章の修正も含みます。自分の力だけでどこまでできるかを確かめる課題だからです。'],
+2:['企画・構成の補助','・検索語の案出しと、構成の相談に使えます。\n・本文は自分で書いてください。AIが書いた文を本文に使うことはできません。'],
+3:['協働と検証','・検索語の案出し、構成の相談、自分で書いた文章の表現の修正に使えます。\n・要約や解釈の案をAIに出させた場合は、元の資料と照合し、採用した点と直した理由を書いてください。'],
+4:['全面活用と品質管理','・どの作業にも使えます。\n・できあがったものの正確さは、あなたが責任を持って確かめてください。確かめた方法と、直した箇所を書いてください。'],
+5:['使い方の探究','・複数の指示文やサービスを試し、結果を比べてください。\n・うまくいかなかった例と、改善した点も報告してください。']};
+const TY={
+'文献の要約と批判的吟味':['原著論文の研究デザイン、主な結果、限界を理解し、根拠を示して説明できるようになること。','・元の論文を読まずに、AIの回答を要約として提出すること。\n・実在しない文献や結果を加えること。','主な主張と、元の論文の頁や表との対応表'],
+'症例レポート':['担当した方の問題を自分で見立て、根拠となる所見と結びつけて説明できるようになること。','・AIが挙げた鑑別や計画を、所見と照らし合わせずに書くこと。\n・観察していない所見や、実在しない文献を加えること。','AIを使う前に書いた、最初の見立てのメモ'],
+'実習の振り返り':['実習で気づいたことを自分の言葉で書き、次の行動につなげられるようになること。','・体験していない出来事や感情をAIに書かせること。','実習の当日に書いた短いメモ'],
+'知識の確認':['基本的な知識を、資料を見ずに自分の言葉で説明できるようになること。','・採点する回答をAIに書かせること。','授業内の短い記述または口頭での説明'],
+'AIの回答の批評':['AIの回答の誤りや根拠の不足を、一次資料をもとに指摘できるようになること。','・別のAIに批評を書かせて、そのまま提出すること。','誤りや不足の箇所と、根拠にした資料の対応表']};
+const FORMS={
+kadai:{title:'課題の指示書と申告書',fields:[['course','科目名','text','臨床実習（○○科）'],['type','課題の種類','select',Object.keys(TY)],['level','AIを使ってよい範囲','select',Object.entries(LV).map(([k,v])=>[k,k+'　'+v[0]])],['goal','この課題の目標（空欄なら例文）','area',''],['oral','授業内で、理解を確かめる短い質問をする','check',true],['desk','誤って入力したときの連絡先','text','実習の担当教員と、情報管理の窓口［名称・内線］']],
+ make(v){const [g,ng,ex]=TY[v.type],lv=LV[v.level],no=v.level==='1';
+ return `【${v.course||'科目名'}　課題の指示書（${v.type}）】
+
+■ この課題の目標
+${v.goal.trim()||g}
+
+■ 生成AIを使ってよい範囲（段階${v.level}：${lv[0]}）
+${lv[1]}
+
+■ してはいけないこと
+${no?'・この課題で生成AIを使うこと。':ng}
+・患者さんの情報（氏名を消したものを含む）、個人情報、配布を制限された学内資料を、承認されていない外部のAIサービスに入れること。
+
+■ 提出するもの
+・本文
+・${ex}${no?'':'\n・生成AIの利用申告書（下にあります）'}
+
+■ 評価
+・内容の正確さ、根拠の適切さ、自分の考えの説明で評価します。${no?'':'\n・上の範囲で使ったことを申告しても、それだけで加点や減点はしません。'}
+・AI検出ツールの数値だけで、不正と判断することはありません。${v.oral?'\n・授業の中で、理解を確かめる短い質問をすることがあります。':''}
+
+■ 誤って入力したとき
+・患者さんの情報などを入れてしまったら、すぐに連絡してください。
+　連絡先：${v.desk||'［連絡先］'}${no?'':`
+
+――――――――――――――――
+【生成AIの利用申告書】
+課題名：　　　　　　　　　氏名・学籍番号：
+
+1. 生成AIの利用：□ なし　□ あり（2〜7を記入）
+2. サービス名とモデル名（わからなければ「不明」）：
+3. 使った日：
+4. 用途：□ 発想・構成　□ 検索語　□ 要約　□ 翻訳　□ 表現の修正　□ その他（　　　）
+5. 使った箇所と作業：
+6. 自分で確かめた資料と、AIの提案を採用した例・直した例（1〜2点）：
+7. 患者さんの情報や、禁止された資料を入れていません：□ 確認しました
+
+※ 私的な相談や、ほかの人の個人情報を含む履歴は添付しないでください。`}`},
+ check:['所属先の規程と、使ってよいAIサービスの一覧に合っているか','段階の番号だけでなく、使ってよい作業が具体的に書かれているか','学内のAIサービスを使えない学生が、不利にならないか']},
+mcq:{title:'小テストを作る指示文',fields:[['who','対象','text','医学部3年生'],['goal','到達目標','area','感度と陽性的中率を区別し、検査が陽性だった人に結果を説明できる'],['data','確認済みの材料（患者情報や未公表の試験問題は入れない）','area','検査を受ける1,000人のうち、疾患あり10人、疾患なし990人\n感度90%、特異度90%\n真陽性9人、偽陰性1人、偽陽性99人、真陰性891人\n陽性的中率は 9÷108＝約8.3%'],['mis','学生がつまずきやすい誤解','area','感度90%を、陽性の人が病気である確率だと思う\n有病率1%を、そのまま答えにする'],['n','作る数','select',['1','2','3']]],
+ make(v){const L=t=>t.trim().split(/\n+/).filter(Boolean).map(x=>'・'+x.replace(/^・/,'')).join('\n');
+ return `対象は${v.who}です。
+到達目標は「${v.goal.trim()}」です。
+
+下の【確認済みの材料】だけを使い、正答が1つの4択問題を${v.n}問作ってください。
+
+【確認済みの材料】
+${L(v.data)}
+
+【誤答に反映してほしい、つまずきやすい誤解】
+${L(v.mis)}
+
+【出力】
+問題文、選択肢4つ、正答、各選択肢の解説、教員が確認すべき点
+
+【守ること】
+・計算だけで終わらず、到達目標にある行動を問う設問にしてください。
+・否定形の設問や、正答だけが長い選択肢は避けてください。
+・「必ず」「すべて」のような極端な語を、選択肢の手がかりにしないでください。
+・材料にない検査名、患者、文献、数値は加えないでください。`},
+ check:['数値と正答が、元の資料と合っているか','正答が1つに決まり、長さや位置で見分けられないか','誤答に、学生が実際に間違えやすい考え方が入っているか','覚えているかだけでなく、到達目標を測る問いになっているか']},
+memo:{title:'会議メモを整理する指示文',fields:[['name','会議の名前','text','臨床実習委員会（架空）'],['memo','メモ（学生や患者の情報、人事の内容は入れない）','area','次年度の実習オリエンテーションは4月第2週の午後で調整する方向。教室の空きは教務係へ確認する。\n実習マニュアルの改訂案は教育委員のAがたたき台を作る。いつまでに出すかは次回決める。\n欠席時の補講について意見が出たが時間切れ。次回の冒頭で続ける。'],['todo','次回の議題の案も出す','check',true]],
+ make(v){return `次の会議メモを、「決定事項」「未決事項」「担当」「期限」「要確認」に分けて整理してください。
+
+【守ること】
+・メモに書かれていない決定、担当者、期限は補わず、「要確認」と書いてください。
+・「〜の方向」「意見が出た」は、決定事項に入れないでください。
+・確認の相手と、作業の担当者を区別してください。${v.todo?'\n・最後に、未決事項をもとにした次回の議題の案を書いてください。':''}
+
+【会議】${v.name}
+【メモ】
+${v.memo.trim().split(/\n+/).map(x=>'・'+x.replace(/^・/,'')).join('\n')}`},
+ check:['「調整する方向」が「決定」に変わっていないか','時間切れになった議題が抜けていないか','確認の相手が、担当者として書かれていないか','メモにない期限が加わっていないか','反対した人や、条件をつけた人が入れ替わっていないか']}};
+let T='kadai';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+function form(){const F=FORMS[T];$('#f').innerHTML=F.fields.map(([k,l,t,d])=>{
+ if(t==='check')return `<label class="c"><input type="checkbox" name="${k}" ${d?'checked':''}>${l}</label>`;
+ const i=t==='text'?`<input name="${k}" value="${esc(d)}">`:t==='area'?`<textarea name="${k}" rows="${Math.max(3,d.split('\n').length+1)}">${esc(d)}</textarea>`:`<select name="${k}">${d.map(o=>Array.isArray(o)?`<option value="${o[0]}">${o[1]}</option>`:`<option>${o}</option>`).join('')}</select>`;
+ return `<label>${l}${i}</label>`}).join('');
+ if(T==='kadai')$('#f').level.value='3';
+ $('#ot').textContent=F.title;$('#chk').innerHTML=`<h2>${T==='kadai'?'配る前に確かめること':'AIの答えを使う前に確かめること'}</h2><ul>${F.check.map(x=>`<li>${x}</li>`).join('')}</ul>`;upd()}
+function upd(){const v={};for(const e of $('#f').elements)if(e.name)v[e.name]=e.type==='checkbox'?e.checked:e.value;$('#o').textContent=FORMS[T].make(v);$('#copy').textContent='コピー'}
+$('#f').addEventListener('input',upd);$('#f').addEventListener('submit',e=>e.preventDefault());
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{T=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));history.replaceState(null,'','#'+T);form()});
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#o').textContent);$('#copy').textContent='コピーしました'}catch(e){const r=document.createRange();r.selectNodeContents($('#o'));getSelection().removeAllRanges();getSelection().addRange(r);$('#copy').textContent='選択しました'}};
+const h=location.hash.slice(1);if(FORMS[h])document.querySelector(`[data-t=${h}]`).click();else form();
+</script></body></html>

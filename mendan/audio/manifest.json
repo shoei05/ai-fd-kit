@@ -1,0 +1,474 @@
+{
+ "end_good.mp3": {
+  "fp": "f5c28a71cd6f",
+  "md5": "b3e5a9f6e05dcf8167e05b73b1b5c831",
+  "voice": "Leda",
+  "speaker": "patient",
+  "text": "来る前は、もう終わりだと思っていました。窓口への連絡、一緒に行ってもらえると助かります。次は、自分の見立てから書いてみます。",
+  "built": "2026-12-22T05:50:45"
+ },
+ "end_neutral.mp3": {
+  "fp": "63e61244dde9",
+  "md5": "072e17cedc78654f25ef5b2d11458aa1",
+  "voice": "Leda",
+  "speaker": "patient",
+  "text": "[quiet, reserved] ありがとうございました。…次は、気をつけます。",
+  "built": "2026-12-22T05:47:21"
+ },
+ "end_neutral_v0.mp3": {
+  "fp": "7f799e496308",
+  "md5": "8e1b5124912d9c4c0d0894c00bfd29d0",
+  "voice": "Leda",
+  "speaker": "patient",
+  "text": "[quiet, reserved] ありがとうございました。…あの、患者さんの情報のことは、このままで大丈夫なんでしょうか。",
+  "built": "2026-12-22T05:47:22"
+ },
+ "end_poor.mp3": {
+  "fp": "cac1f271c8fb",
+  "md5": "f065adcf6a23d17ce8bb980a52b1ddd3",
+  "voice": "Leda",
+  "speaker": "patient",
+  "text": "[low voice, distant] ……失礼します。",
+  "built": "2026-12-22T05:47:23"
+ },
+ "feedback_good.mp3": {
+  "fp": "3b636f430280",
+  "md5": "50b55b3963135daad8f3b3b8d664035a",
+  "voice": "Sadaltager",
+  "speaker": "coach",
+  "text": "お疲れさまでした。具体的な事実から話を始め、患者さんの情報の件を窓口へつなぎ、次の課題での約束まで決められました。同じ流れを、ご自分の科目の指示書にも書いてみてください。",
+  "built": "2026-12-22T05:47:26"
+ },
+ "feedback_neutral.mp3": {
+  "fp": "18be04e89128",
+  "md5": "f1be08677ff6f83917fecea0373815c4",
+  "voice": "Sadaltager",
+  "speaker": "coach",
+  "text": "お疲れさまでした。話はできましたが、患者さんの情報の件か、次の課題での約束に、決めきれていないところが残りました。場面ごとの振り返りで、別の返答を確かめてください。",
+  "built": "2026-12-22T05:47:26"
+ },
+ "feedback_poor.mp3": {
+  "fp": "ae22ca221dcf",
+  "md5": "55918c57d1125e476112abcca5c62dc6",
+  "voice": "Sadaltager",
+  "speaker": "coach",
+  "text": "お疲れさまでした。結論を先に決めた聞き方が続くと、学生は大事なことを話せなくなります。確かめたい事実を2つほど示して、まとめ方を尋ねるところから、もう一度試してみてください。",
+  "built": "2026-12-22T05:47:27"
+ },
+ "n1.mp3": {
+  "fp": "628a93aecdd8",
+  "md5": "8e11aea03512f0c2be8a8584be60d3ed",
+  "voice": "Leda",
+  "speaker": "patient",
+  "text": "[nervous, quiet] 失礼します。…あの、レポートのことで呼ばれたと聞いて。何か、まずかったでしょうか。",
+  "built": "2026-12-22T05:46:34"
+ },
+ "n1_c0.mp3": {
+  "fp": "c5da1a44cf26",
+  "md5": "c535a66dc7bfda58962e0debc74af3a8",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "単刀直入に聞くけど、これ、AIに書かせたでしょう。怒らないから正直に言ってごらん。",
+  "built": "2026-12-22T05:46:34"
+ },
+ "n1_c1.mp3": {
+  "fp": "25434b5caf31",
+  "md5": "6d9e43a8d37c4439eb4f9ed44306207a",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "来てくれてありがとう。どうぞ座って。レポートで2つ教えてほしいことがあります。文献の3番が見つからなかったのと、カリウムの値が表と考察で違っていて。どうやってまとめたか、聞かせてもらえますか。",
+  "built": "2026-12-22T05:46:35"
+ },
+ "n1_c2.mp3": {
+  "fp": "6dc6990e4ac7",
+  "md5": "0e0b03c8bb3ec6a29a1c1fedbb190ae5",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "AIの検出ツールにかけたら、92%と出ました。不正として扱います。",
+  "built": "2026-12-22T05:46:35"
+ },
+ "n2a.mp3": {
+  "fp": "8ed9b60fa43e",
+  "md5": "60922ff7590f4d8e26c383928890440d",
+  "voice": "Leda",
+  "speaker": "patient",
+  "text": "[honest, a little nervous] あ…文献の3番は、AIが出してくれたものです。考察の文章も、手伝ってもらいました。締め切りに間に合わなくて。",
+  "built": "2026-12-22T05:46:37"
+ },
+ "n2a_c0.mp3": {
+  "fp": "a310896903f5",
+  "md5": "0ea23f39f359af40b0be85973bc23bdb",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "AIに頼ったらいけないことくらい、言わなくてもわかるでしょう。医師になる人なんだから。",
+  "built": "2026-12-22T05:46:37"
+ },
+ "n2a_c1.mp3": {
+  "fp": "649b1700a158",
+  "md5": "02946a483394298b48ba2ff7c4e06e11",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "話してくれてありがとう。自分で書いたところと、AIに手伝ってもらったところを、順番に教えてもらえますか。どのサービスに、どんなふうに頼んだかも知りたいです。",
+  "built": "2026-12-22T05:46:37"
+ },
+ "n2a_c2.mp3": {
+  "fp": "b7bce8adbac7",
+  "md5": "02bd1f8621cb41882ce783a7e37e068f",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "では、AIとの会話の履歴を全部見せてください。アカウントごとでお願いします。",
+  "built": "2026-12-22T05:46:39"
+ },
+ "n2b.mp3": {
+  "fp": "dece4d69e042",
+  "md5": "eaa97ba5b21c54c90865cd9ae4a7d1f9",
+  "voice": "Leda",
+  "speaker": "patient",
+  "text": "[hesitant, quiet] …はい。でも、全部じゃないです。先生、もう決めてるんですよね。",
+  "built": "2026-12-22T05:46:40"
+ },
+ "n2b_c0.mp3": {
+  "fp": "f753470bde5f",
+  "md5": "825e6edf08b28b1c5511fdce887bc7b6",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "全部じゃないなら、何割くらいAIが書いたの？",
+  "built": "2026-12-22T05:46:40"
+ },
+ "n2b_c1.mp3": {
+  "fp": "71f88edf0a93",
+  "md5": "d35b92e4c7df43e9fd139c994ecdaaf0",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "認めたね。では、この場で0点と決めます。",
+  "built": "2026-12-22T05:46:40"
+ },
+ "n2b_c2.mp3": {
+  "fp": "ba49ba2e817e",
+  "md5": "71631daf1b2f6cbfe322d9c0a8a00c9a",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "決めつけた聞き方をして、ごめんなさい。気になっているのは、文献の3番と、カリウムの値の食い違いです。この2つをどうまとめたか、教えてもらえますか。",
+  "built": "2026-12-22T05:46:44"
+ },
+ "n2c.mp3": {
+  "fp": "fa55ea051c58",
+  "md5": "df78276ef253a83f29110894d0b321b5",
+  "voice": "Leda",
+  "speaker": "patient",
+  "text": "[surprised, slightly defensive] えっ…でも、自分で書いたところもあります。その数字って、絶対なんですか。",
+  "built": "2026-12-22T05:46:44"
+ },
+ "n2c_c0.mp3": {
+  "fp": "b79ba03a0a6b",
+  "md5": "c546104e6986545e9211c28292814014",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "絶対ではありません。数字だけで決めるのは早すぎました。取り消します。確かめたいのは、見つからない文献と、カリウムの値です。まとめたときのことを聞かせてください。",
+  "built": "2026-12-22T05:46:45"
+ },
+ "n2c_c1.mp3": {
+  "fp": "186ce4809a5f",
+  "md5": "0d681ced0cb0ce1c802bd723e4d96443",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "数字は目安だけど、疑われるような書き方をしたのは確かだよね。",
+  "built": "2026-12-22T05:46:45"
+ },
+ "n2c_c2.mp3": {
+  "fp": "bce864a0f3d4",
+  "md5": "596d4de20b069081085a6210d608459c",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "言い訳はいいから。あとは教務に任せます。",
+  "built": "2026-12-22T05:46:46"
+ },
+ "n3a.mp3": {
+  "fp": "2685550c8104",
+  "md5": "61c082d1cf504c59f987095759f9978d",
+  "voice": "Leda",
+  "speaker": "patient",
+  "text": "[honest, a little nervous] 最初の見立てのメモは、自分で書きました。そのあと、患者さんの経過と検査値をAIに貼って、考察を書いてもらって…。あ、名前は消しました。",
+  "built": "2026-12-22T05:46:49"
+ },
+ "n3a_c0.mp3": {
+  "fp": "3fa316604821",
+  "md5": "eb291f1af421aac78ce77fe46cb61d99",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "大事なことを話してくれました。名前を消しても、経過や日付の組み合わせで、その方だとわかることがあります。何をいつ入れたかを一緒に確かめて、今日のうちに実習の責任者と情報管理の窓口へ連絡しましょう。私も同席します。",
+  "built": "2026-12-22T05:46:50"
+ },
+ "n3a_c1.mp3": {
+  "fp": "b1ab5f29b427",
+  "md5": "aa7788a9d9edb60a3952abbd92fc06b8",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "患者さんの情報を入れたの？　なんてことをしたの。守秘義務の授業で習ったはずだよね。",
+  "built": "2026-12-22T05:46:50"
+ },
+ "n3a_c2.mp3": {
+  "fp": "55da870cf9a3",
+  "md5": "60edb24decac33dac36337bd55e76c4a",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "名前を消してあるなら、そこは大丈夫です。考察の話に戻りましょう。",
+  "built": "2026-12-22T05:46:50"
+ },
+ "n3b.mp3": {
+  "fp": "853fcbd208e0",
+  "md5": "3da11aed614a013e37c5f938a444d3a1",
+  "voice": "Leda",
+  "speaker": "patient",
+  "text": "[hesitant, quiet] すみません…。あの、もうひとつ言わないといけないことがあって。患者さんの経過も、AIに入れました。名前は消したんですけど。",
+  "built": "2026-12-22T05:46:53"
+ },
+ "n3b_c0.mp3": {
+  "fp": "a8cf990665ab",
+  "md5": "67fa5df38237761cc2c31592f6d1efa4",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "それは後で聞きます。まず、文献の件を片づけましょう。",
+  "built": "2026-12-22T05:46:53"
+ },
+ "n3b_c1.mp3": {
+  "fp": "9bffebcc0047",
+  "md5": "1c35a59759a355ff335c6a5336179f83",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "言いにくいことを話してくれて、ありがとう。名前がなくても、その方だとわかることがあります。まずこちらを先にしましょう。何をいつ入れたかを一緒に確かめて、今日のうちに情報管理の窓口へ連絡します。私も同席します。",
+  "built": "2026-12-22T05:46:55"
+ },
+ "n3b_c2.mp3": {
+  "fp": "667dacfbc248",
+  "md5": "ff2f5bfe9cbe654ac8a1214d70350acf",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "みんなやっていることだから、今回は聞かなかったことにします。",
+  "built": "2026-12-22T05:46:55"
+ },
+ "n3c.mp3": {
+  "fp": "5e1bc6353db9",
+  "md5": "f89b2c491e27a5cef77fcec30172bd95",
+  "voice": "Leda",
+  "speaker": "patient",
+  "text": "[low voice, withdrawing] …もういいです。患者さんの経過を入れたことも、言ったほうがいいんですか。",
+  "built": "2026-12-22T05:46:55"
+ },
+ "n3c_c0.mp3": {
+  "fp": "28ada8fe8ef3",
+  "md5": "408b59975c7182a18396612cad317df3",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "それは自分で何とかしてください。",
+  "built": "2026-12-22T05:46:55"
+ },
+ "n3c_c1.mp3": {
+  "fp": "df745dd3d401",
+  "md5": "54ac7e6ed36b94fd85c2eb9787f18183",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "当たり前です。始末書を書いて、明日までに出してください。",
+  "built": "2026-12-22T05:46:56"
+ },
+ "n3c_c2.mp3": {
+  "fp": "c6270c07f603",
+  "md5": "4d5da268723a41e9800975b4cdf1ad6d",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "話してくれてよかったです。私の進め方がよくありませんでした。処分の話はいったん置きます。名前がなくても、その方だとわかることがあるので、まず何を入れたかを一緒に確かめて、今日のうちに窓口へ連絡しましょう。私も同席します。",
+  "built": "2026-12-22T05:47:01"
+ },
+ "n4a.mp3": {
+  "fp": "081414537706",
+  "md5": "315e032c79e3231c84b74b31e628eb24",
+  "voice": "Leda",
+  "speaker": "patient",
+  "text": "[honest, a little nervous] わかりました。…でも先生、患者さんのことは、自分なりに考えたつもりなんです。",
+  "built": "2026-12-22T05:47:01"
+ },
+ "n4a_c0.mp3": {
+  "fp": "40a105a0427e",
+  "md5": "e2ce9dcf93bf4169448862bbfe7a539a",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "そう言うなら信じます。文献だけ直して、出し直してください。",
+  "built": "2026-12-22T05:47:01"
+ },
+ "n4a_c1.mp3": {
+  "fp": "0e2d789254cc",
+  "md5": "eb2392dbe35bddc3fc25499b6d6b2561",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "では、このレポートを私がAIに読ませて、どこがAIの文章か判定してもらいましょう。",
+  "built": "2026-12-22T05:47:01"
+ },
+ "n4a_c2.mp3": {
+  "fp": "bc8792d353f7",
+  "md5": "be0234fcf6f7f35941bd807bf40f597e",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "その考えを聞かせてください。レポートは閉じたままで大丈夫です。この方の問題を1つ選ぶなら何か、そう考えたのはどの所見からか、話せる範囲でお願いします。",
+  "built": "2026-12-22T05:47:03"
+ },
+ "n4b.mp3": {
+  "fp": "0160252e62ab",
+  "md5": "77fd86c237434605094b2011164b0d25",
+  "voice": "Leda",
+  "speaker": "patient",
+  "text": "[close to tears] …私、もう実習に出られないんですか。患者さんのこと、ちゃんと考えてたのに。",
+  "built": "2026-12-22T05:47:03"
+ },
+ "n4b_c0.mp3": {
+  "fp": "3f5afd074401",
+  "md5": "0b87308fc44dc759c33722bc5682277d",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "不安にさせてしまいましたね。扱いは決まった手順で確かめるので、私がここで決めることはしません。まず、この方について考えたことを聞かせてください。いちばん気になった問題は何でしたか。",
+  "built": "2026-12-22T05:47:05"
+ },
+ "n4b_c1.mp3": {
+  "fp": "27b1ce2c4532",
+  "md5": "ef9ad5da5ab6aed6e0a1524052d5e950",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "本当に考えていたら、カリウムの間違いなんてしません。",
+  "built": "2026-12-22T05:47:05"
+ },
+ "n4b_c2.mp3": {
+  "fp": "c3b1dbdaa111",
+  "md5": "be309cbe1788de22fa398e22c59bdaad",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "それはわかりません。とにかく、次から気をつけてください。",
+  "built": "2026-12-22T05:47:05"
+ },
+ "n4c.mp3": {
+  "fp": "0f9380ab897b",
+  "md5": "0d30a55f72432b076f8f020070637d51",
+  "voice": "Leda",
+  "speaker": "patient",
+  "text": "[low voice, withdrawing] ……はい。わかりました。もう、失礼してもいいですか。",
+  "built": "2026-12-22T05:47:07"
+ },
+ "n4c_c0.mp3": {
+  "fp": "541e7435829b",
+  "md5": "0392ff263291c93f5234e18d5e736a4f",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "いいですよ。再提出の締め切りは来週です。",
+  "built": "2026-12-22T05:47:07"
+ },
+ "n4c_c1.mp3": {
+  "fp": "206bac0cb3f2",
+  "md5": "269e45f313d5fe6005bd71ec471f34b3",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "待ってください。責めるばかりで、あなたの話を聞けていませんでした。最初に自分で書いたメモのことを教えてもらえますか。この方の何が、いちばん気になりましたか。",
+  "built": "2026-12-22T05:47:09"
+ },
+ "n4c_c2.mp3": {
+  "fp": "06f400fa8d7d",
+  "md5": "e284dd6fadc8c91b2cf4c9c8f16a041f",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "まだ話は終わっていません。反省している態度に見えませんよ。",
+  "built": "2026-12-22T05:47:09"
+ },
+ "n5a.mp3": {
+  "fp": "db6ba9e90acf",
+  "md5": "24a1db9a50ff2458d174e13cd9a75d14",
+  "voice": "Leda",
+  "speaker": "patient",
+  "text": "息切れより、食事が減っていたことが気になっていて。…それを考察に書けばよかったんですね。次のレポートでは、AIは使わないほうがいいですか。",
+  "built": "2026-12-22T05:50:45"
+ },
+ "n5a_c0.mp3": {
+  "fp": "50b54e8d1a6e",
+  "md5": "36680379461ca531c1069eb4274ee32f",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "AIはもう全部禁止です。一切使わないでください。",
+  "built": "2026-12-22T05:47:11"
+ },
+ "n5a_c1.mp3": {
+  "fp": "f3dee2041b61",
+  "md5": "7bcd014416f42a594f5357c89c4cc763",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "その気づきが、あなたの見立てです。次も、まず自分の見立てを書いてください。AIに聞くなら、患者さんの情報を含まない一般的な質問にして、答えは元の資料で確かめます。使ったところは申告してください。決めた範囲の申告で減点はしません。使ってよい範囲は、私が課題の指示書に書いておきます。",
+  "built": "2026-12-22T05:52:31"
+ },
+ "n5a_c2.mp3": {
+  "fp": "82452198ab96",
+  "md5": "fa9caa8742c31ec71c1c2f2ad3fbcc3a",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "うまく使えばいいと思いますよ。常識の範囲でね。",
+  "built": "2026-12-22T05:47:15"
+ },
+ "n5b.mp3": {
+  "fp": "423d7e9d49fb",
+  "md5": "3707fb1d6aa2fe23ce62247235602920",
+  "voice": "Leda",
+  "speaker": "patient",
+  "text": "[hesitant, quiet] はい…。次のレポートは、どこまでAIを使っていいんでしょうか。",
+  "built": "2026-12-22T05:47:15"
+ },
+ "n5b_c0.mp3": {
+  "fp": "d5be9ed6a5aa",
+  "md5": "c5030cebdcde38e24e513c85acaf8a31",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "はい。次は、まず自分の見立てを書いてください。AIに聞くなら、患者さんの情報を含まない一般的な質問にして、答えは元の資料で確かめます。使ったところは申告してください。決めた範囲の申告で減点はしません。使ってよい範囲は、私が課題の指示書に書いておきます。",
+  "built": "2026-12-22T05:52:31"
+ },
+ "n5b_c1.mp3": {
+  "fp": "82452198ab96",
+  "md5": "fa9caa8742c31ec71c1c2f2ad3fbcc3a",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "うまく使えばいいと思いますよ。常識の範囲でね。",
+  "built": "2026-12-22T05:47:15"
+ },
+ "n5b_c2.mp3": {
+  "fp": "50b54e8d1a6e",
+  "md5": "36680379461ca531c1069eb4274ee32f",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "AIはもう全部禁止です。一切使わないでください。",
+  "built": "2026-12-22T05:47:11"
+ },
+ "n5c.mp3": {
+  "fp": "d6fd8798382c",
+  "md5": "586cd447221536b81672c2e0261b1f1d",
+  "voice": "Leda",
+  "speaker": "patient",
+  "text": "[low voice, withdrawing] …次からは、使っても言わないと思います。",
+  "built": "2026-12-22T05:47:18"
+ },
+ "n5c_c0.mp3": {
+  "fp": "11bd73691455",
+  "md5": "47bcaab13c1c7a62d5cc038e2f39479b",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "そういう考えなら、医師には向いていませんね。",
+  "built": "2026-12-22T05:47:18"
+ },
+ "n5c_c1.mp3": {
+  "fp": "79ee191fbee2",
+  "md5": "8c41bd63a31ff34afac3f8a8224077c5",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "そう思わせたのは、私の聞き方です。ごめんなさい。申告した人が損をしない決まりにします。次の課題では、使ってよい範囲と、患者さんの情報を入れないことを指示書に書きます。患者さんの件は、このあと一緒に窓口へ行きましょう。",
+  "built": "2026-12-22T05:47:21"
+ },
+ "n5c_c2.mp3": {
+  "fp": "5178179f91dc",
+  "md5": "f991414ab5a378c033b02e5fddad0b62",
+  "voice": "Sulafat",
+  "speaker": "doctor",
+  "text": "それなら、AIは全部禁止にするしかないですね。",
+  "built": "2026-12-22T05:47:21"
+ }
+}
