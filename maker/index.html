@@ -154,9 +154,10 @@ async function ccLoad(){if(CCD)return CCD;const m={};for(const l of [1,2,3,4]){c
 const nz=s=>s.replace(/\[?@?tbl:?\s*\w*\]?/gi,'').replace(/[\s（）()\[\]、。,．.・「」*|｜:：'"`]/g,'');
 const show=s=>s.replace(/\(?\[@tbl:\w+\]\)?/gi,'');
 $('#ccb').onclick=async()=>{const o=$('#ccr'),t=$('#cca').value;const cs=[...new Set(t.match(/(?<![A-Za-z])[A-Z]{2}(?:-\d{2}){1,3}(?!\d)/g)||[])];
- if(!cs.length){o.innerHTML='<p>番号（例：CS-02-03-04）が見つかりません。</p>';return}
+ if(!cs.length){o.innerHTML='<p>番号（例：CS-02-03-04）が見つかりません。番号のあとに文が続く形で貼ってください。</p>';return}
  o.innerHTML='<p>照合しています。</p>';let m;try{m=await ccLoad()}catch(e){o.innerHTML='<p>公式データを読み込めませんでした。ネットワークを確かめて、もう一度押してください。</p>';return}
- const T0=nz(t);const rs=cs.map(c=>{const x=m[c];if(!x)return [c,'ng','番号がコアカリにありません',''];return T0.includes(nz(x))?[c,'ok','番号も文も一致',x]:[c,'df','番号はあるが、文が違います',x]});
+ const T0=nz(t);const ms=[...t.matchAll(/(?<![A-Za-z])[A-Z]{2}(?:-\d{2}){1,3}(?!\d)/g)],seg={};ms.forEach((x,i)=>{(seg[x[0]]=seg[x[0]]||[]).push(nz(t.slice(x.index+x[0].length,i+1<ms.length?ms[i+1].index:undefined)))});
+ const rs=cs.map(c=>{const x=m[c];if(!x)return [c,'ng','番号がコアカリにありません',''];const w=nz(x);if(seg[c].some(z=>z.includes(w)))return [c,'ok','番号と文の組が一致',x];return [c,'df',T0.includes(w)?'文はあるが、番号との組み合わせが違います':'番号はあるが、文が違います',x]});
  o.innerHTML=`<p><b>${rs.length}件中${rs.filter(r=>r[1]==='ok').length}件が一致しました。</b></p><table class="cct"><tr><th>番号</th><th>結果</th><th>公式データの文</th></tr>${rs.map(r=>`<tr class="${r[1]}"><td>${r[0]}</td><td>${r[2]}</td><td>${esc(show(r[3]))}</td></tr>`).join('')}</table><p class="s">出典：<a href="https://github.com/core-curriculum/data">医学教育モデル・コア・カリキュラム（令和4年度改訂版）の電子データ</a>。詳しくは<a href="https://core-curriculum.jp/">コアカリナビ</a>で確かめられます。</p>`};
 const h=location.hash.slice(1);if(FORMS[h])document.querySelector(`[data-t=${h}]`).click();else form();
 </script></body></html>
