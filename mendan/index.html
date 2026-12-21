@@ -82,16 +82,17 @@ html.embed footer{display:none}
  .goodcount .big{font-size:40px}.rep table{font-size:14.4px}.turns td{font-size:14.4px}.alt,.adv{font-size:13.8px}.turns .small{font-size:13.8px}.card.rep p.small{font-size:13.8px}
 }
 .turns td:first-child{font-size:24px}.turns .good{color:#256442!important}.turns .review{color:#8a5a14!important}.turns .correct{color:#a32b42!important}.lnk{margin-left:14px;color:var(--accent)}.card button.txt{margin:0;padding:0;background:none;color:var(--accent);font-size:inherit;font-weight:400;text-decoration:underline}#profile{white-space:pre-line}.side{padding-top:20px}
+#mute{margin-left:auto;align-self:center;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:8px;padding:6px 14px;font:inherit;font-size:15px;cursor:pointer;white-space:nowrap}#choices .hint b{color:var(--accent)}
 .speaking .skipbtn{margin:0 0 0 10px;padding:4px 14px;min-height:36px;font-size:15px;line-height:1.4;font-weight:700;background:#fff;color:var(--accent);border:1px solid var(--accent);border-radius:8px;text-align:center;cursor:pointer}
 </style></head><body>
-<header><h1 id="h-title">レポート面談シミュレーター</h1></header>
+<header><h1 id="h-title">レポート面談シミュレーター</h1><button type="button" id="mute" aria-pressed="false">音声を消す</button></header>
 <main>
  <aside><div class="who"><img class="av" id="pav-s" src="img/patient_neutral.webp" alt=""><div><b id="pname"></b><small id="pshort"></small></div></div><img id="pav" class="bigav" src="img/patient_neutral.webp" alt=""><div class="profile" id="profile"></div></aside>
  <section id="chat"><div id="log"></div><div id="choices"></div></section>
  <section class="side"><div class="counts" id="counts"></div></section>
 </main>
 <footer>音声は Google Gemini 3.8 Flash TTS、イラストは Gemini 2.5 Flash Image で生成しました。 © 2026 Masahide Koda（東北大学 公衆衛生学分野）</footer>
-<div id="overlay"><div class="card"><img class="hero" id="t-hero" src="img/title.webp" alt=""><h2 id="t-title">レポート面談シミュレーター</h2><p id="t-intro"></p><button id="startbtn" disabled>面談をはじめる</button><p class="small" style="margin-top:12px">約4分。音声が出ます。コメントは、指導の枠組みDEFT-AI（NEJM 2025）に沿っています。</p></div></div>
+<div id="overlay"><div class="card"><img class="hero" id="t-hero" src="img/title.webp" alt=""><h2 id="t-title">レポート面談シミュレーター</h2><p id="t-intro"></p><button id="startbtn" disabled>面談をはじめる</button><p class="small" style="margin-top:12px">約3分。文字だけでも進められます。コメントは、指導の枠組みDEFT-AI（NEJM 2025）に沿っています。</p></div></div>
 <script>
 async function copyPrompt(e){const b=e.target,t=await fetch('prompt.txt').then(r=>r.text());try{await navigator.clipboard.writeText(t);b.textContent='コピーしました'}catch(x){location.href='prompt.txt'}}
 // 分類・チェック項目・メーター・表情の規則・場面名は、すべて scenario.json から読む。
@@ -113,14 +114,10 @@ function add(cls,html){const d=document.createElement('div');d.className=cls;d.i
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let AU=null;function unlockAudio(){if(AU)return;AU=new Audio();AU.playsInline=true;AU.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';AU.play().catch(()=>{})}
 const au=f=>AV[f]?`audio/${f}?v=${(AV[f].md5||'').slice(0,12)}`:null;
-function play(file,label){return new Promise(res=>{const src=au(file);window.__clips.push({file,src,t:(performance.now()-T0)/1000});
- const sp=add('speaking',`<span class="wave"><i></i><i></i><i></i><i></i><i></i></span>${esc(label)}<button type="button" class="skipbtn">飛ばす</button>`);
- if(!src){setTimeout(()=>{sp.remove();res()},DEMO?200:700);return}
- unlockAudio();const a=AU;let done=false;const fin=ms=>{if(done)return;done=true;a.onended=null;a.onerror=null;setTimeout(()=>{sp.remove();res()},ms)};
- a.onended=()=>fin(0);a.onerror=()=>fin(800);sp.querySelector('.skipbtn').onclick=()=>{try{a.pause()}catch(e){}fin(0)};a.src=src;a.play().catch(()=>fin(800))})}
-async function patientSay(file,text,manner){const row=add('row p',`<img class="mini" src="${mood()}" alt=""><div class="pcol">${manner?`<div class="manner">${esc(UI.manner_label||'【様子】')} ${esc(manner)}</div>`:''}</div>`);
- await play(file,UI.speaking_label);const d=document.createElement('div');d.className='msg p';d.textContent=text;row.querySelector('.pcol').appendChild(d);log.scrollTop=log.scrollHeight;sb()}
-async function doctorSay(file,text,tag){add('row d',`<div class="msg d">${esc(text)}</div><img class="mini" src="${img(UI.doctor_image)}" alt="">`);await play(file,UI.doctor_label)}
+let MUTE=false;try{MUTE=localStorage.getItem('mute')==='1'}catch(e){}
+function play(file,label){const src=au(file);window.__clips.push({file,src,t:(performance.now()-T0)/1000});if(src&&!MUTE){unlockAudio();AU.src=src;AU.play().catch(()=>{})}return sleep(DEMO?1600:450)}
+async function patientSay(file,text,manner){const row=add('row p',`<img class="mini" src="${mood()}" alt=""><div class="pcol"><div class="msg p">${esc(text)}</div></div>`);await play(file,UI.speaking_label)}
+async function doctorSay(file,text,tag){add('row d',`<div class="msg d">${esc(text)}</div><img class="mini" src="${img(UI.doctor_image)}" alt="">`);await sleep(DEMO?600:350)}
 const goodN=()=>hist.filter(h=>h.c.verdict==='good').length;
 function setFlags(c){for(const [k,f] of Object.entries(SC.flags)){if((f.set_by_codes||[]).includes(c.code))F[k]=true;if(f.set_by_verdict&&c.verdict===f.set_by_verdict)F[k]=true}}
 function ending(){const g=goodN();for(const r of SC.ending.rules){if(r.good_min!=null&&g<r.good_min)continue;if(r.require_flags&&!Object.entries(r.require_flags).every(([k,v])=>!!F[k]===v))continue;return r.end}return SC.ending.rules.at(-1).end}
@@ -129,11 +126,11 @@ async function showNode(id){cur=id;const n=S.nodes[id];
  if(n.end){if(n.meters){m={...n.meters};setMeters();mood()}
   const [t,i,mn]=endText(n);await patientSay(`${id}${i>=0?'_v'+i:''}.mp3`,t,mn);return report(id)}
  await patientSay(`${id}.mp3`,n.patient,n.manner);
- const box=$('#choices');box.innerHTML='<div class="hint">返答を選ぶ</div>';
+ const box=$('#choices');const sc=scenes().find(x=>id.startsWith(x.scene));box.innerHTML=`<div class="hint">${sc?`<b>${esc(sc.name)}</b>　`:''}返答を選ぶ</div>`;
  n.choices.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c.label;b.onclick=()=>choose(i);box.appendChild(b)});sb();
  requestAnimationFrame(()=>{log.scrollTop=log.scrollHeight});
  if(DEMO){const pick=(S.demo&&S.demo[DEMO]||{})[id];await sleep(1200);const bs=box.querySelectorAll('button');const i=pick??0;bs[i].classList.add('hl');await sleep(800);choose(i)}}
-async function choose(i){if(cur==null)return;const node=cur,n=S.nodes[node],c=n.choices[i];cur=null;$('#choices').innerHTML='';
+async function choose(i){if(cur==null)return;if(AU)AU.pause();const node=cur,n=S.nodes[node],c=n.choices[i];cur=null;$('#choices').innerHTML='';
  hist.push({node,i,c});setFlags(c);
  await doctorSay(`${node}_c${i}.mp3`,c.label,'');
  for(const k in c.delta)m[k]+=c.delta[k];setMeters();mood();
@@ -152,6 +149,7 @@ function report(id){const n=S.nodes[id],g=goodN(),N=scenes().length;
  $('#retry').onclick=()=>{const q=new URLSearchParams(location.search);q.delete('demo');const t=q.toString();location.href=location.pathname+(t?'?'+t:'')};
  window.__result={end:id,good:g,total:N,flags:{...F},picks:hist.map(h=>h.node+':'+h.i),codes:hist.map(h=>h.c.code)};
  if(DEMO){let y=0;const card=$('.rep');const iv=setInterval(()=>{y+=3;card.scrollTop=y;if(y>card.scrollHeight)clearInterval(iv)},60)}}
+const mb=$('#mute');function mt(){mb.textContent=MUTE?'音声を出す':'音声を消す';mb.setAttribute('aria-pressed',MUTE)}mt();mb.onclick=()=>{MUTE=!MUTE;try{localStorage.setItem('mute',MUTE?'1':'0')}catch(e){}if(MUTE&&AU)AU.pause();mt()};
 const getJSON=(u,opt)=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}).catch(e=>{if(opt)return {};throw e});
 Promise.all([getJSON('scenario.json'),getJSON('audio/manifest.json',true)]).then(([j,man])=>{S=j;SC=S.scoring;UI=S.ui;MK=Object.keys(S.meters);AV=man||{};
  document.title=S.title.split('：')[0];$('#h-title').textContent=S.title.split('：')[0];$('#t-title').textContent=S.title.split('：')[0];

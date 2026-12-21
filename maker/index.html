@@ -7,7 +7,7 @@
 <p class="lead">学生に配る課題の指示書と、教員がAIに渡す指示文のひな形です。項目を選ぶと、文章に差し込まれます。コピーして、所属先の規程に合わせて直してお使いください。このページの中でAIは動いておらず、入力した内容はどこにも送信しません。</p>
 <nav class="tabs" role="tablist"><button data-t="kadai" class="on">課題の指示書と申告書</button><button data-t="mcq">小テストを作る指示文</button><button data-t="core">コアカリとの対応を確かめる指示文</button><button data-t="memo">会議メモを整理する指示文</button></nav>
 <div class="mk"><form id="f" autocomplete="off"></form>
-<section class="out"><div class="outhead"><h2 id="ot"></h2><button id="copy" type="button">コピー</button></div><pre id="o"></pre></section></div>
+<section class="out"><div class="outhead"><h2 id="ot"></h2><button id="copy" type="button">コピー</button></div><pre id="o"></pre><p class="s" id="where"></p></section></div>
 <section class="check" id="cc" hidden><h2>AIの答えを公式データと照合する</h2><p>AIの答えを貼ると、書かれている番号がコアカリにあるか、文が合っているかを確かめます。照合はこの画面の中で行い、貼った文章は送信しません。</p><textarea id="cca" rows="6" aria-label="AIの答え" placeholder="CS-02-03-04 主要な臨床・画像検査の特性（感度、特異度…"></textarea><p><button type="button" id="ccb">照合する</button></p><div id="ccr" aria-live="polite"></div></section>
 <section class="check" id="chk"></section>
 </main>
@@ -142,7 +142,7 @@ function form(){const F=FORMS[T];$('#f').innerHTML=F.fields.map(([k,l,t,d])=>{
  const i=t==='text'?`<input name="${k}" value="${esc(d)}">`:t==='area'?`<textarea name="${k}" rows="${Math.max(3,d.split('\n').length+1)}">${esc(d)}</textarea>`:`<select name="${k}">${d.map(o=>Array.isArray(o)?`<option value="${o[0]}">${o[1]}</option>`:`<option>${o}</option>`).join('')}</select>`;
  return `<label>${l}${i}</label>`}).join('');
  if(T==='kadai')$('#f').level.value='3';
- $('#cc').hidden=T!=='core';$('#ot').textContent=F.title;$('#chk').innerHTML=`<h2>${T==='kadai'?'配る前に確かめること':'AIの答えを使う前に確かめること'}</h2><ul>${F.check.map(x=>`<li>${x}</li>`).join('')}</ul>`;upd()}
+ $('#cc').hidden=T!=='core';$('#where').innerHTML={kadai:'そのまま課題の指示書として使えます。AIに貼る必要はありません。',mcq:'公開できる資料や架空のデータなら、お使いのチャット型AI（ChatGPT、Copilot、Gemini、Claudeなど）の入力欄に貼ります。',memo:'実際の会議メモは、大学が認めたAIの入力欄に貼ります。試すときは、このままの架空のメモをお使いください。',core:`チャット型AIの入力欄に貼ります。URLを開けないAIでは、<a href="${CCB}layer4.csv" download>公式データのCSV</a>を保存して、指示文と一緒に添付してください。`}[T];$('#ot').textContent=F.title;$('#chk').innerHTML=`<h2>${T==='kadai'?'配る前に確かめること':'AIの答えを使う前に確かめること'}</h2><ul>${F.check.map(x=>`<li>${x}</li>`).join('')}</ul>`;upd()}
 function upd(){const v={};for(const e of $('#f').elements)if(e.name)v[e.name]=e.type==='checkbox'?e.checked:e.value;$('#o').textContent=FORMS[T].make(v);$('#copy').textContent='コピー'}
 $('#f').addEventListener('input',upd);$('#f').addEventListener('submit',e=>e.preventDefault());
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{T=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));history.replaceState(null,'','#'+T);form()});
