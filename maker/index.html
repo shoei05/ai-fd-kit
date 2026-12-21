@@ -5,9 +5,10 @@
 <header><a href="../">教員のための生成AI練習キット</a><h1>指示文メーカー</h1></header>
 <main>
 <p class="lead">学生に配る課題の指示書と、教員がAIに渡す指示文のひな形です。項目を選ぶと、文章に差し込まれます。コピーして、所属先の規程に合わせて直してお使いください。このページの中でAIは動いておらず、入力した内容はどこにも送信しません。</p>
-<nav class="tabs" role="tablist"><button data-t="kadai" class="on">課題の指示書と申告書</button><button data-t="mcq">小テストを作る指示文</button><button data-t="memo">会議メモを整理する指示文</button></nav>
+<nav class="tabs" role="tablist"><button data-t="kadai" class="on">課題の指示書と申告書</button><button data-t="mcq">小テストを作る指示文</button><button data-t="core">コアカリとの対応を確かめる指示文</button><button data-t="memo">会議メモを整理する指示文</button></nav>
 <div class="mk"><form id="f" autocomplete="off"></form>
 <section class="out"><div class="outhead"><h2 id="ot"></h2><button id="copy" type="button">コピー</button></div><pre id="o"></pre></section></div>
+<section class="check" id="cc" hidden><h2>AIの答えを公式データと照合する</h2><p>AIの答えを貼ると、書かれている番号がコアカリにあるか、文が合っているかを確かめます。照合はこの画面の中で行い、貼った文章は送信しません。</p><textarea id="cca" rows="6" aria-label="AIの答え" placeholder="CS-02-03-04 主要な臨床・画像検査の特性（感度、特異度…"></textarea><p><button type="button" id="ccb">照合する</button></p><div id="ccr" aria-live="polite"></div></section>
 <section class="check" id="chk"></section>
 </main>
 <footer>作成：香田将英（東北大学大学院医学系研究科 公衆衛生学分野）。もとにした記事：<a href="https://shoei05.com/articles/3035/">教材作成と業務</a>、<a href="https://shoei05.com/articles/3036/">学生のレポートと課題</a></footer>
@@ -25,6 +26,11 @@ const TY={
 '実習の振り返り':['実習で気づいたことを自分の言葉で書き、次の行動につなげられるようになること。','・体験していない出来事や感情をAIに書かせること。','実習の当日に書いた短いメモ'],
 '知識の確認':['基本的な知識を、資料を見ずに自分の言葉で説明できるようになること。','・採点する回答をAIに書かせること。','授業内の短い記述または口頭での説明'],
 'AIの回答の批評':['AIの回答の誤りや根拠の不足を、一次資料をもとに指摘できるようになること。','・別のAIに批評を書かせて、そのまま提出すること。','誤りや不足の箇所と、根拠にした資料の対応表']};
+const CCB='https://raw.githubusercontent.com/core-curriculum/data/main/2022/ja/outcomes/';
+const CCL=`【公式データ】医学教育モデル・コア・カリキュラム（令和4年度改訂版）
+${CCB}layer4.csv（学修目標。indexの列が番号、itemの列が文）
+${CCB}layer3.csv（1つ上の層）`;
+const CCR='・番号と文は、必ず上の公式データを開いて、そこから写してください。記憶で書かないでください。\n・公式データを開けないときは、「開けませんでした」とだけ答えてください。';
 const FORMS={
 kadai:{title:'課題の指示書と申告書',fields:[['course','科目名','text','臨床実習（○○科）'],['type','課題の種類','select',Object.keys(TY)],['level','AIを使ってよい範囲','select',Object.entries(LV).map(([k,v])=>[k,k+'　'+v[0]])],['goal','この課題の目標（空欄なら例文）','area',''],['oral','授業内で、理解を確かめる短い質問をする','check',true],['desk','誤って入力したときの連絡先','text','実習の担当教員と、情報管理の窓口［名称・内線］']],
  make(v){const [g,ng,ex]=TY[v.type],lv=LV[v.level],no=v.level==='1';
@@ -66,7 +72,7 @@ ${no?'・この課題で生成AIを使うこと。':ng}
 
 ※ 私的な相談や、ほかの人の個人情報を含む履歴は添付しないでください。`}`},
  check:['所属先の規程と、使ってよいAIサービスの一覧に合っているか','段階の番号だけでなく、使ってよい作業が具体的に書かれているか','学内のAIサービスを使えない学生が、不利にならないか']},
-mcq:{title:'小テストを作る指示文',fields:[['who','対象','text','医学部3年生'],['goal','到達目標','area','感度と陽性的中率を区別し、検査が陽性だった人に結果を説明できる'],['data','確認済みの材料（患者情報や未公表の試験問題は入れない）','area','検査を受ける1,000人のうち、疾患あり10人、疾患なし990人\n感度90%、特異度90%\n真陽性9人、偽陰性1人、偽陽性99人、真陰性891人\n陽性的中率は 9÷108＝約8.3%'],['mis','学生がつまずきやすい誤解','area','感度90%を、陽性の人が病気である確率だと思う\n有病率1%を、そのまま答えにする'],['n','作る数','select',['1','2','3']]],
+mcq:{title:'小テストを作る指示文',fields:[['who','対象','text','医学部3年生'],['goal','到達目標','area','感度と陽性的中率を区別し、検査が陽性だった人に結果を説明できる'],['data','確認済みの材料（患者情報や未公表の試験問題は入れない）','area','検査を受ける1,000人のうち、疾患あり10人、疾患なし990人\n感度90%、特異度90%\n真陽性9人、偽陰性1人、偽陽性99人、真陰性891人\n陽性的中率は 9÷108＝約8.3%'],['mis','学生がつまずきやすい誤解','area','感度90%を、陽性の人が病気である確率だと思う\n有病率1%を、そのまま答えにする'],['n','作る数','select',['1','2','3']],['core','コアカリのどの学修目標に当たるかも確かめる','check',false]],
  make(v){const L=t=>t.trim().split(/\n+/).filter(Boolean).map(x=>'・'+x.replace(/^・/,'')).join('\n');
  return `対象は${v.who}です。
 到達目標は「${v.goal.trim()}」です。
@@ -86,8 +92,35 @@ ${L(v.mis)}
 ・計算だけで終わらず、到達目標にある行動を問う設問にしてください。
 ・否定形の設問や、正答だけが長い選択肢は避けてください。
 ・「必ず」「すべて」のような極端な語を、選択肢の手がかりにしないでください。
-・材料にない検査名、患者、文献、数値は加えないでください。`},
+・材料にない検査名、患者、文献、数値は加えないでください。${v.core?`
+
+【コアカリとの対応】
+作った問題が、次の公式データのどの学修目標に当たるかを、番号と文で書いてください。当たるものがなければ「該当なし」と書いてください。
+${CCL}
+${CCR}`:''}`},
  check:['数値と正答が、元の資料と合っているか','正答が1つに決まり、長さや位置で見分けられないか','誤答に、学生が実際に間違えやすい考え方が入っているか','覚えているかだけでなく、到達目標を測る問いになっているか']},
+core:{title:'コアカリとの対応を確かめる指示文',fields:[['name','授業','text','臨床検査と診断（医学部3年生）'],['goal','授業の到達目標','area','感度と陽性的中率を区別し、検査が陽性だった人に結果を説明できる'],['body','授業の内容','area','2×2表、検査前確率、陽性的中率の計算\n陽性の結果を説明する練習'],['gap','授業で扱っていない、関連の深い学修目標も挙げる','check',true]],
+ make(v){const L=t=>t.trim().split(/\n+/).filter(Boolean).map(x=>'・'+x.replace(/^・/,'')).join('\n');
+ return `次の授業が、医学教育モデル・コア・カリキュラムのどの学修目標に対応するかを確かめてください。
+
+${CCL}
+
+【授業】${v.name}
+【到達目標】
+${L(v.goal)}
+【内容】
+${L(v.body)}
+
+【出力】
+授業の到達目標ごとに、次の表を作ってください。
+| 授業の目標 | コアカリの番号 | コアカリの文 | 対応（十分／一部） | そう考えた理由 |
+・「一部」のときは、コアカリの文のうち、授業で扱っていない部分を理由に書いてください。
+・対応する学修目標が見つからないときは「該当なし」と書いてください。${v.gap?'\n・表のあとに、この授業と関連が深いのに扱っていない学修目標を、3つまで挙げてください。':''}
+
+【守ること】
+${CCR}
+・数を増やすために、関連の薄い学修目標を挙げないでください。`},
+ check:['番号と文が、公式データと合っているか（上の欄で照合できます）','「十分」とされた目標を、授業で本当に扱っているか','学年や、前後の科目との分担に合っているか','コアカリが改訂されたら、公式データのURLを新しい版に替えたか']},
 memo:{title:'会議メモを整理する指示文',fields:[['name','会議の名前','text','臨床実習委員会（架空）'],['memo','メモ（学生や患者の情報、人事の内容は入れない）','area','次年度の実習オリエンテーションは4月第2週の午後で調整する方向。教室の空きは教務係へ確認する。\n実習マニュアルの改訂案は教育委員のAがたたき台を作る。いつまでに出すかは次回決める。\n欠席時の補講について意見が出たが時間切れ。次回の冒頭で続ける。'],['todo','次回の議題の案も出す','check',true]],
  make(v){return `次の会議メモを、「決定事項」「未決事項」「担当」「期限」「要確認」に分けて整理してください。
 
@@ -107,10 +140,21 @@ function form(){const F=FORMS[T];$('#f').innerHTML=F.fields.map(([k,l,t,d])=>{
  const i=t==='text'?`<input name="${k}" value="${esc(d)}">`:t==='area'?`<textarea name="${k}" rows="${Math.max(3,d.split('\n').length+1)}">${esc(d)}</textarea>`:`<select name="${k}">${d.map(o=>Array.isArray(o)?`<option value="${o[0]}">${o[1]}</option>`:`<option>${o}</option>`).join('')}</select>`;
  return `<label>${l}${i}</label>`}).join('');
  if(T==='kadai')$('#f').level.value='3';
- $('#ot').textContent=F.title;$('#chk').innerHTML=`<h2>${T==='kadai'?'配る前に確かめること':'AIの答えを使う前に確かめること'}</h2><ul>${F.check.map(x=>`<li>${x}</li>`).join('')}</ul>`;upd()}
+ $('#cc').hidden=T!=='core';$('#ot').textContent=F.title;$('#chk').innerHTML=`<h2>${T==='kadai'?'配る前に確かめること':'AIの答えを使う前に確かめること'}</h2><ul>${F.check.map(x=>`<li>${x}</li>`).join('')}</ul>`;upd()}
 function upd(){const v={};for(const e of $('#f').elements)if(e.name)v[e.name]=e.type==='checkbox'?e.checked:e.value;$('#o').textContent=FORMS[T].make(v);$('#copy').textContent='コピー'}
 $('#f').addEventListener('input',upd);$('#f').addEventListener('submit',e=>e.preventDefault());
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{T=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));history.replaceState(null,'','#'+T);form()});
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#o').textContent);$('#copy').textContent='コピーしました'}catch(e){const r=document.createRange();r.selectNodeContents($('#o'));getSelection().removeAllRanges();getSelection().addRange(r);$('#copy').textContent='選択しました'}};
+let CCD=null;
+async function ccLoad(){if(CCD)return CCD;const m={};for(const l of [1,2,3,4]){const r=await fetch(CCB+`layer${l}.csv`);if(!r.ok)throw new Error(r.status);const t=(await r.text()).replace(/^\uFEFF/,'');
+ const rows=[];let f='',row=[],q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f.replace(/\r$/,''));rows.push(row);row=[];f=''}else f+=c}if(f||row.length){row.push(f);rows.push(row)}
+ const a=rows[0].indexOf('index'),b=rows[0].indexOf('item');for(const r of rows.slice(1))if(r[a])m[r[a]]=r[b]}return CCD=m}
+const nz=s=>s.replace(/\[?@?tbl:?\s*\w*\]?/gi,'').replace(/[\s（）()\[\]、。,．.・「」*|｜:：'"`]/g,'');
+const show=s=>s.replace(/\(?\[@tbl:\w+\]\)?/gi,'');
+$('#ccb').onclick=async()=>{const o=$('#ccr'),t=$('#cca').value;const cs=[...new Set(t.match(/(?<![A-Za-z])[A-Z]{2}(?:-\d{2}){1,3}(?!\d)/g)||[])];
+ if(!cs.length){o.innerHTML='<p>番号（例：CS-02-03-04）が見つかりません。</p>';return}
+ o.innerHTML='<p>照合しています。</p>';let m;try{m=await ccLoad()}catch(e){o.innerHTML='<p>公式データを読み込めませんでした。ネットワークを確かめて、もう一度押してください。</p>';return}
+ const T0=nz(t);const rs=cs.map(c=>{const x=m[c];if(!x)return [c,'ng','番号がコアカリにありません',''];return T0.includes(nz(x))?[c,'ok','番号も文も一致',x]:[c,'df','番号はあるが、文が違います',x]});
+ o.innerHTML=`<p><b>${rs.length}件中${rs.filter(r=>r[1]==='ok').length}件が一致しました。</b></p><table class="cct"><tr><th>番号</th><th>結果</th><th>公式データの文</th></tr>${rs.map(r=>`<tr class="${r[1]}"><td>${r[0]}</td><td>${r[2]}</td><td>${esc(show(r[3]))}</td></tr>`).join('')}</table><p class="s">出典：<a href="https://github.com/core-curriculum/data">医学教育モデル・コア・カリキュラム（令和4年度改訂版）の電子データ</a>。詳しくは<a href="https://core-curriculum.jp/">コアカリナビ</a>で確かめられます。</p>`};
 const h=location.hash.slice(1);if(FORMS[h])document.querySelector(`[data-t=${h}]`).click();else form();
 </script></body></html>
