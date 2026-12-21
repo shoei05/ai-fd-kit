@@ -102,7 +102,7 @@ def main():
             page.close()
             demo_results[dname] = res
             missing_src = [c["file"] for c in clips if not c["src"]]
-            print(f"[PC] demo={dname:10s} end={res['end']:11s} good={res['good']}/5 clips={len(clips)} missing_audio={len(missing_src)} errs={len(errs)}")
+            print(f"[PC] demo={dname:10s} end={res['end']:11s} good={res['good']}/6 clips={len(clips)} missing_audio={len(missing_src)} errs={len(errs)}")
             if missing_src:
                 all_errors.append(f"{dname}: missing audio src {missing_src}")
             all_errors.extend(f"{dname}: {e}" for e in errs)
@@ -129,7 +129,7 @@ def main():
         mres, mclips, merrs = run_path(mpage, url, picks_good, shot_prefix="sp_good", mobile=True)
         mpage.close()
         mctx.close()
-        print(f"[SP] demo=good       end={mres['end']:11s} good={mres['good']}/5 clips={len(mclips)} errs={len(merrs)}")
+        print(f"[SP] demo=good       end={mres['end']:11s} good={mres['good']}/6 clips={len(mclips)} errs={len(merrs)}")
         all_errors.extend(f"sp_good: {e}" for e in merrs)
         browser.close()
 

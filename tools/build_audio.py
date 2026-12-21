@@ -18,22 +18,10 @@ VOICE = {
     "coach":   os.environ.get("COACH_VOICE", "Sadaltager"),
 }
 LOUDNESS = "loudnorm=I=-19:TP=-2.5:LRA=11"
-TAG_BY_STATE = {
-    "a": "honest, a little nervous",
-    "b": "hesitant, quiet",
-    "c": "low voice, withdrawing",
-}
-TAG_FIXED = {
-    "n1": "nervous, quiet",
-    "n2c": "surprised, slightly defensive",
-    "n4b": "close to tears",
-    "end_good": "",
-    "n5a": "",
-    "end_neutral": "quiet, reserved",
-    "end_poor": "low voice, distant",
-}
+TAG_BY_STATE = {}
+TAG_FIXED = {}
 READ = [
-    ("TEQSA", "テクサ"),
+    ("5.4", "ごーてんよん"),
 ]
 # 頭の「…」で「あー」「うーん」などが入る音声がある場合はここに追加して再合成する
 NO_LEAD_ELLIPSIS = set()
@@ -70,8 +58,6 @@ def jobs(S, variant_key="patient_variants"):
     if S.get("closing"):
         yield "closing_doctor.mp3", "doctor", S["closing"]["doctor"], ""
         yield "closing_patient.mp3", "patient", S["closing"]["patient"], "quiet"
-    for k, v in S["feedback_voice"].items():
-        yield f"feedback_{k}.mp3", "coach", v, ""
 
 def plan(S):
     out = {}
