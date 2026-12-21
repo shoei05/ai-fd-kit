@@ -126,7 +126,7 @@ N["end_poor"] = dict(patient="……失礼します。", tone="低く、気の�
 
 S = dict(version=1, revision=1, title="レポート面談シミュレーター：ネコカワ・ソラさんとの面談",
  intro="ネコカワ・ソラさんは、ねこやま大学医学部の5年生です。臨床実習の症例レポートに、見つからない文献が1件ありました。経過表ではカリウムが5.4なのに、考察には「低カリウム血症のため補充した」と書かれています。あなたは実習を担当する教員です。面談での返答を5回選んでください。",
- patient=dict(name="ネコカワ・ソラさん", short="医学科5年生", profile="ねこやま大学医学部の5年生。病棟での臨床実習中。先週、担当した方の症例レポートを提出した。文章は整っているが、参考文献の3番が見つからず、カリウムの値が経過表（5.4）と考察（低カリウム血症）で食い違っている。課題の指示書には生成AIについて何も書かれていなかった。大学、人物、症例はすべて架空です。"),
+ patient=dict(name="ネコカワ・ソラさん", short="医学科5年生", profile="ねこやま大学医学部の5年生。病棟での臨床実習中。先週、担当した方の症例レポートを提出した。文章は読みやすいが、参考文献の3番が見つからず、カリウムの値が経過表（5.4）と考察（低カリウム血症）で食い違っている。課題の指示書には生成AIについて何も書かれていなかった。大学、人物、症例はすべて架空です。"),
  meters=dict(safety=35, trust=35, tension=60), meter_labels=dict(safety="話しやすさ", trust="信頼関係", tension="身構え・緊張"), start="n1", nodes=N,
  scoring=dict(code_labels=CODE, verdict_labels=dict(good="できたこと", review="見直したいこと", correct="訂正が必要"), verdict_marks=dict(good="◎", review="△", correct="✕"),
   flags=dict(reported=dict(set_by_codes=["INCIDENT_TOGETHER", "INCIDENT_THANKS", "REPAIR_INCIDENT", "REPAIR_DECLARE"], label="患者情報の件を窓口へつないだ")),
