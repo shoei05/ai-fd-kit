@@ -28,8 +28,10 @@ const TY={
 'AIの回答の批評':['AIの回答の誤りや根拠の不足を、一次資料をもとに指摘できるようになること。','・別のAIに批評を書かせて、そのまま提出すること。','誤りや不足の箇所と、根拠にした資料の対応表']};
 const CCB='https://raw.githubusercontent.com/core-curriculum/data/main/2022/ja/outcomes/';
 const CCL=`【公式データ】医学教育モデル・コア・カリキュラム（令和4年度改訂版）
-${CCB}layer4.csv（学修目標。indexの列が番号、itemの列が文）
-${CCB}layer3.csv（1つ上の層）`;
+学修目標（indexの列が番号、itemの列が文）
+${CCB}layer4.csv
+1つ上の層
+${CCB}layer3.csv`;
 const CCR='・番号と文は、必ず上の公式データを開いて、そこから写してください。記憶で書かないでください。\n・公式データを開けないときは、「開けませんでした」とだけ答えてください。';
 const FORMS={
 kadai:{title:'課題の指示書と申告書',fields:[['course','科目名','text','臨床実習（○○科）'],['type','課題の種類','select',Object.keys(TY)],['level','AIを使ってよい範囲','select',Object.entries(LV).map(([k,v])=>[k,k+'　'+v[0]])],['goal','この課題の目標（空欄なら例文）','area',''],['oral','授業内で、理解を確かめる短い質問をする','check',true],['desk','誤って入力したときの連絡先','text','実習の担当教員と、情報管理の窓口［名称・内線］']],
