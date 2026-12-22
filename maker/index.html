@@ -128,7 +128,7 @@ function form(){const F=FORMS[T];$('#f').innerHTML=F.fields.map(([k,l,t,d])=>{
  if(t==='check')return `<label class="c"><input type="checkbox" name="${k}" ${d?'checked':''}>${l}</label>`;
  const i=t==='text'?`<input name="${k}" value="${esc(d)}">`:t==='area'?`<textarea name="${k}" rows="${Math.max(3,d.split('\n').length+1)}">${esc(d)}</textarea>`:`<select name="${k}">${d.map(o=>Array.isArray(o)?`<option value="${o[0]}">${o[1]}</option>`:`<option>${o}</option>`).join('')}</select>`;
  return `<label>${l}${i}</label>`}).join('');
- if(T==='kadai')$('#f').level.value='3';
+ if(T==='kadai')$('#f').level.value='2';
  $('#cc').hidden=T!=='core';$('#where').innerHTML={kadai:'そのまま課題の指示書として使えます。AIに貼る必要はありません。',mcq:'公開できる資料や架空のデータなら、お使いのチャット型AI（ChatGPT、Copilot、Gemini、Claudeなど）の入力欄に貼ります。講義資料は、写真やPDFのまま添付してもかまいません。',memo:'実際の会議メモは、大学が認めたAIの入力欄に貼ります。試すときは、このままの架空のメモをお使いください。',core:`チャット型AIの入力欄に貼ります。URLを開けないAIでは、<a href="${CCB}layer4.csv" download>公式データのCSV</a>を保存して、指示文と一緒に添付してください。`}[T];$('#ot').textContent=F.title;$('#chk').innerHTML=`<h2>${T==='kadai'?'配る前に確かめること':'AIの答えを使う前に確かめること'}</h2><ul>${F.check.map(x=>`<li>${x}</li>`).join('')}</ul>`;upd()}
 function upd(){const v={};for(const e of $('#f').elements)if(e.name)v[e.name]=e.type==='checkbox'?e.checked:e.value;$('#o').textContent=FORMS[T].make(v);$('#copy').textContent='コピー'}
 $('#f').addEventListener('input',upd);$('#f').addEventListener('submit',e=>e.preventDefault());
